@@ -6,6 +6,8 @@
  * every trace in a bundle keeping its distance through the turn, and end in
  * a pad or at a component. Pulses of light travel along them, each with a
  * tail behind it; a pad flashes and throws a ring when a pulse lands on it.
+ * The board runs from green at the top through blue to violet, so a pulse
+ * changes colour on its way down.
  *
  * Every trace is a ribbon of triangles a few pixels wide, and the fragment
  * shader draws the line and its glow from the distance to the ribbon's
@@ -82,7 +84,25 @@ varying float vHead;
 varying float vFront;
 
 const vec3 LIVE = vec3(0.275, 0.890, 0.690);
-const vec3 HOT = vec3(0.84, 1.0, 0.95);
+const vec3 BUILD = vec3(0.298, 0.616, 1.0);
+const vec3 ORDER = vec3(0.655, 0.545, 0.980);
+
+// How far down the board a point is: 0 at the top edge, 1 from a little
+// past half way. Most traces end in the upper half, so the colours have to
+// have turned by there or only the longest runs would ever show them.
+float depthOf(float y) {
+  return clamp(y / (uHeight * 0.6), 0.0, 1.0);
+}
+
+// The colour of the board at that depth: green where the traces come in at
+// the top, through blue, to violet at the bottom — the three colours the
+// page already uses. Every light takes the colour of where it is, so a
+// pulse changes colour as it travels down and its tail trails off in the
+// colour it has just left.
+vec3 hue(float t) {
+  vec3 c = mix(LIVE, BUILD, smoothstep(0.1, 0.6, t));
+  return mix(c, ORDER, smoothstep(0.55, 1.0, t));
+}
 
 // Brightness at a point x pixels behind a pulse's head: a tail that dies
 // away behind it and a soft edge of a pixel or two in front.
@@ -115,7 +135,10 @@ void main() {
   // toward the bottom, so nothing is ever cut off square.
   float fade = smoothstep(0.0, 34.0, vPos.y) * (1.0 - smoothstep(uHeight - 170.0, uHeight - 12.0, vPos.y));
 
-  vec3 col = LIVE;
+  float depth = depthOf(vPos.y);
+  vec3 base = hue(depth);
+  vec3 hot = mix(base, vec3(1.0), 0.8);
+  vec3 col = base;
   float a = 0.0;
 
   if (kind < 0.5) {
@@ -130,7 +153,7 @@ void main() {
     float wave = comet(vFront - s, 150.0);
     float lit = (pulse + wave * 1.15) * live;
     a = core * (0.13 + 0.34 * near + lit) + glow * (lit * 0.55 + near * 0.05);
-    col = mix(LIVE, HOT, clamp(tip + wave * 0.55, 0.0, 1.0) * live);
+    col = mix(base, hot, clamp(tip + wave * 0.55, 0.0, 1.0) * live);
   } else if (kind < 1.5 || kind > 2.5) {
     // A pad: a small ring at the end of a trace. A quiet one (kind 3, used
     // behind the text) lights when a pulse lands but throws no ring.
@@ -143,7 +166,7 @@ void main() {
     float heart = 1.0 - smoothstep(1.1, 2.1, r);
     float rings = (ping(r, since, aa) + ping(r, sinceWave, aa)) * live * loud;
     a = ring * (0.36 + 0.30 * near + f * 0.9) + heart * f + rings * 0.7 + exp(-r * r / 42.0) * f * 0.55 * loud;
-    col = mix(LIVE, HOT, f * 0.7);
+    col = mix(base, hot, f * 0.7);
   } else {
     // The outline of a component a bundle runs into. It lights when the
     // bundle's pulses arrive.
@@ -154,10 +177,12 @@ void main() {
     float sinceWave = (vFront - vWave.w) / ${BURST_SPEED.toFixed(1)};
     float f = max(flash(since), flash(sinceWave)) * live;
     a = core * (0.26 + 0.30 * near + f * 0.85) + glow * f * 0.5;
-    col = mix(LIVE, HOT, f * 0.6);
+    col = mix(base, hot, f * 0.6);
   }
 
-  a *= vKind.y * fade * uShow;
+  // Blue and violet read darker than green at the same strength, so the
+  // lower part of the board is lifted a little to match the top.
+  a *= vKind.y * fade * uShow * (1.0 + 0.3 * smoothstep(0.2, 0.9, depth));
   // Premultiplied, a little less alpha than colour, so where glows overlap
   // they add up instead of covering one another.
   gl_FragColor = vec4(col * a, a * 0.85);
