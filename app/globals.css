@@ -191,6 +191,32 @@ a {
   display: block;
 }
 
+/* The line under the swarm that names what it is assembling. Decoration:
+   it is hidden from assistive tech, and the same words are in the page
+   proper as the capability areas. */
+.swarm-label {
+  position: absolute;
+  /* under the middle of the formation, which stands at 73.5% across */
+  left: 73.5%;
+  bottom: 12%;
+  transform: translateX(-50%);
+  z-index: 2;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  color: var(--dim);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.swarm-prompt { color: var(--live); }
+
+.swarm-label .caret { margin-left: 0; }
+
 .hero-fade {
   position: absolute;
   left: 0; right: 0; bottom: 0;
@@ -277,6 +303,7 @@ a {
   /* Drop the typed span entirely and promote the static copy that was there
      for screen readers. TypeHead sees the same media query and never starts
      a timer, so the heading is simply present from the first paint. */
+  .swarm-label .caret { display: none; }
   .sec-type-vis { display: none; }
   .sec-type .sr-only {
     position: static;
@@ -1411,4 +1438,30 @@ a {
 @media (max-width: 640px) {
   .trace-node { min-width: 0; width: 100%; }
   .trace-problem { padding-left: 0.875rem; }
+}
+
+/* ============================================================
+   SWARM on narrow screens — a band of its own above the headline.
+   Beside the type there is no room, and behind it the formation
+   and the name fight each other. The numbers here are the same
+   ones swarm.tsx lays the formation out with: a band starting
+   70px down, 300px tall, or 210px on a phone.
+   ============================================================ */
+
+@media (max-width: 899px) {
+  .hero {
+    align-items: flex-start;
+    min-height: auto;
+    padding: calc(70px + 300px + 2.75rem) 0 4.5rem;
+  }
+  .swarm-label {
+    left: 50%;
+    top: calc(70px + 300px + 0.25rem);
+    bottom: auto;
+  }
+}
+
+@media (max-width: 639px) {
+  .hero { padding: calc(70px + 210px + 2.5rem) 0 4rem; }
+  .swarm-label { top: calc(70px + 210px + 0.25rem); }
 }
