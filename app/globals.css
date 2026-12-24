@@ -1840,6 +1840,24 @@ a {
   filter: drop-shadow(0 0 4px rgba(var(--live-rgb), 0.8));
 }
 
+/* The WebGL board that takes over from the drawing above once it has
+   started: circuit.tsx marks the section, and the two swap. It covers the
+   top of the section only, where the traces are. */
+.circuit {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  width: 100%;
+  height: min(100%, 920px);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.tracewrap.has-circuit .circuit { opacity: 1; }
+.tracewrap.has-circuit .trace-field { display: none; }
+
 .tracewrap { position: relative; }
 .tracewrap > .col { position: relative; z-index: 1; }
 

@@ -1,3 +1,4 @@
+import Circuit from "./circuit";
 import Globe from "./globe";
 import SiteHeader from "./site-header";
 import Swarm from "./swarm";
@@ -89,6 +90,7 @@ export default function Home() {
 
       <section className="modules tracewrap" id="trace">
         <TraceField />
+        <Circuit />
         <div className="col">
           <TypeHead
             idx="S02"
