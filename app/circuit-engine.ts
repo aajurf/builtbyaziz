@@ -284,7 +284,9 @@ function route(W: number, H: number, calm: [number, number]) {
 
     // How far the bundle runs, with more short ones than long, so the board
     // is busiest near the top and thins out further down.
-    const depth = H * (quiet ? 0.12 + 0.48 * Math.pow(rand(), 1.4) : 0.22 + 0.7 * Math.pow(rand(), 1.3));
+    // Behind the text they stop above the situation buttons, clear of the
+    // line that changes with every pick.
+    const depth = H * (quiet ? 0.09 + 0.3 * Math.pow(rand(), 1.3) : 0.22 + 0.7 * Math.pow(rand(), 1.3));
     const speed = 150 + rand() * 230;
     const tail = speed * 0.3;
     const spacing = Math.max(speed * (3 + rand() * 6), depth + tail * 6 + 120);
