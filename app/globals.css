@@ -833,6 +833,11 @@ a {
   pointer-events: none;
   transform-origin: top;
   animation: wireDrop 0.32s ease-out both;
+  /* Cut off square at both ends, open at the sides. The slug of light and
+     its glow come out from under the selected line and stop dead on the
+     readout's top edge: nothing of them may show past either end, while the
+     glow is still free to spread sideways. */
+  clip-path: inset(0 -14px);
 }
 
 .cap-wire::after {
@@ -844,7 +849,6 @@ a {
   height: 28px;
   background: var(--tone);
   box-shadow: 0 0 10px 1px rgba(var(--tone-rgb), 0.9);
-  opacity: 0;
   animation: wireSlug 1.9s cubic-bezier(0.5, 0, 0.5, 1) 0.3s infinite;
 }
 
@@ -853,11 +857,12 @@ a {
   to   { transform: scaleY(1); }
 }
 
+/* From wholly above the conductor to wholly below it. The conductor's clip
+   hides it at both ends, so it is seen to enter at the top and to run into
+   the readout's edge at the bottom, and never past it. */
 @keyframes wireSlug {
-  0%   { top: -28px; opacity: 0; }
-  12%  { opacity: 1; }
-  80%  { opacity: 1; }
-  100% { top: calc(100% - 14px); opacity: 0; }
+  from { top: -28px; }
+  to   { top: 100%; }
 }
 
 /* Every readout sits in the same cell and only the selected one shows, so
@@ -869,7 +874,10 @@ a {
   position: relative;
   min-width: 0;
   overflow: hidden;
-  border-top: 1px solid var(--rule);
+  /* The hairline over the readout is drawn inside it, not as a border, so
+     that the coloured edge can sit on the very top row of the readout and
+     the conductor, which ends exactly there, meets it with no gap. */
+  box-shadow: inset 0 1px 0 var(--rule);
   background: var(--panel);
   visibility: hidden;
 }
