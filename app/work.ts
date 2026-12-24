@@ -96,6 +96,37 @@ export const CAPS: Capability[] = [
       "ARGUS — my own opportunity engine, in production: it reads public sources every day and queues what is worth a call.",
   },
 
+  {
+    area: "automation",
+    proof: "proven",
+    title: "Watching official sources at scale",
+    outcome:
+      "Hundreds of official pages read on schedule, so you hear what opened, what changed and what closes this week without anyone checking by hand.",
+    delivers: [
+      "Each source read on its own interval, politely and on the record",
+      "Changes and new entries picked out from what was already known",
+      "Deadlines tracked, and what has expired filed out of the way",
+      "Anything with terms to weigh held for a person to read",
+    ],
+    provenIn:
+      "A private system in production, reading several hundred official sources by itself. The rest of it stays private.",
+  },
+  {
+    area: "automation",
+    proof: "proven",
+    title: "Release pipelines with a gate",
+    outcome:
+      "A broken build is stopped before production, instead of being found there by a customer.",
+    delivers: [
+      "Type checks and the full test suite on every change",
+      "A staging run of the whole path before production",
+      "A verified backup taken before anything changes",
+      "Health checks after the release, and a tested way back",
+    ],
+    provenIn:
+      "ARGUS Realty and the systems beside it — every release passes the full suite and a staging run first, with production backed up before it changes.",
+  },
+
   // ---------- ai and agents ----------
   {
     area: "ai",
@@ -328,5 +359,9 @@ export const EXPLORING: { label: string; note: string }[] = [
   {
     label: "Custom model training",
     note: "Models trained on a client's own material rather than bent into shape with prompting.",
+  },
+  {
+    label: "Systems that brief each other",
+    note: "Separate engines handing their findings to one another, so one system's output becomes the next one's starting point.",
   },
 ];

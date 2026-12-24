@@ -149,6 +149,17 @@ const SCENARIOS: Scenario[] = [
     from: "CAPABIX — my own venture, tested end to end, not launched yet",
   },
   {
+    id: "deadlines",
+    entry: "Deadlines nobody is watching",
+    problem:
+      "The programmes, rules and dates that matter to you are published across hundreds of official pages, and every one of them changes on its own schedule.",
+    steps: ["Official sources", "Read on schedule", "Spot what changed", "Track the deadline", "Flag for a person"],
+    outcome:
+      "You hear what opened, what changed and what closes this week, without anyone checking a page by hand.",
+    proof: "proven",
+    from: "a private system in production; the rest of it stays private",
+  },
+  {
     id: "documents",
     entry: "Documents to key in",
     problem:
@@ -165,7 +176,8 @@ const SCENARIOS: Scenario[] = [
       "Every deploy is a held breath. Something that worked last week quietly stops working, and a customer finds it before you do.",
     steps: ["Commit", "Build", "Test suite", "Smoke run", "Gate", "Deploy"],
     outcome: "A pipeline that blocks the release, instead of a customer finding the bug for you.",
-    proof: "ready",
+    proof: "proven",
+    from: "ARGUS Realty — every release passes the full suite and a staging run before production",
   },
 ];
 

@@ -589,6 +589,15 @@ a {
   background: var(--panel);
 }
 
+/* Both grids paint their gaps with --rule, so an odd number of cells left a
+   solid slab of border colour where the missing one would be. The last cell
+   of an odd count takes the whole row instead. Filtered views hit this even
+   when the full list is even. */
+.grid > .tile:last-child:nth-child(odd),
+.explore-grid > .explore-item:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .tile-hit {
   display: flex;
   flex-direction: column;
