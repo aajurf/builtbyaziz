@@ -64,7 +64,8 @@ export default function RootLayout({
       <body>
         {/* Typed headings render empty until their effect runs, so without JS
             they would be blank. Fall back to the plain text instead. The
-            clock readout and the globe are nothing without JS, so they go. */}
+            clock readout and the globe are nothing without JS, so they go,
+            and the capabilities board opens every one of its readouts. */}
         <noscript>
           <style>{`
             .sec-type-vis { display: none !important; }
@@ -75,6 +76,9 @@ export default function RootLayout({
               white-space: normal !important;
             }
             .clock-read, .globe-wrap { display: none !important; }
+            .board { display: block !important; }
+            .cap-panel { display: block !important; visibility: visible !important; }
+            .board-key, .board-rule, .cap-slot, .cap-wire, .cap-timer, .cap-ghost { display: none !important; }
           `}</style>
         </noscript>
         {children}

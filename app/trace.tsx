@@ -195,7 +195,17 @@ export default function Trace() {
               key={s.id}
               type="button"
               className={s.id === active ? "tracebtn is-on" : "tracebtn"}
-              onClick={() => setActive(s.id)}
+              onClick={(e) => {
+                setActive(s.id);
+                // The board behind the section sends a wave of light down
+                // from over whichever button was pressed. See circuit.tsx.
+                const r = e.currentTarget.getBoundingClientRect();
+                window.dispatchEvent(
+                  new CustomEvent("trace:pick", {
+                    detail: { x: r.left + r.width / 2 },
+                  })
+                );
+              }}
               aria-pressed={s.id === active}
             >
               {s.entry}
