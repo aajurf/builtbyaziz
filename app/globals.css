@@ -1163,24 +1163,41 @@ a {
 
 .trace-step { position: relative; }
 
-/* Connector sits between the previous node and this one. Fixed height so
-   the jog geometry stays predictable; the width stretches. */
+/* One conductor, pad to pad. It runs straight down through the lit pad of
+   every step, so each box is visibly wired to the next.
+
+   This replaces a zig-zag drawn as a stretched SVG. That one was broken two
+   ways: the stretch was uneven, which makes a dash measured against
+   pathLength cover only part of the line, so half of every connector was
+   missing; and the zig-zag started and ended in mid-air rather than on
+   anything. A plain element has neither problem.
+
+   The left margin puts the 2px line on the centre of the pad: the node's
+   1px border, its 1rem padding, and half the 6px pad, less half the line. */
 .trace-link {
   display: block;
-  width: 100%;
-  max-width: 22rem;
-  height: 34px;
+  position: relative;
+  width: 2px;
+  height: 30px;
+  margin-left: calc(1rem + 3px);
+  background: rgba(var(--live-rgb), 0.42);
+  box-shadow: 0 0 7px 0 rgba(var(--live-rgb), 0.4);
+  transform-origin: top;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* The trace carries current, so it is tinted live and lit rather than drawn
-   in the flat border colour. --rule left it looking dead. */
-.trace-link-path {
-  fill: none;
-  stroke: rgba(var(--live-rgb), 0.4);
-  stroke-width: 1.5;
-  vector-effect: non-scaling-stroke;
-  filter: drop-shadow(0 0 3px rgba(var(--live-rgb), 0.35));
-  transition: stroke 0.2s ease, filter 0.2s ease;
+/* Current: a short bright slug that runs the length of each link in turn. */
+.trace-link::after {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 0;
+  width: 4px;
+  height: 9px;
+  border-radius: 2px;
+  background: #d8fff1;
+  box-shadow: 0 0 10px 2px rgba(var(--live-rgb), 0.95);
+  opacity: 0;
 }
 
 .trace-node {
@@ -1202,15 +1219,14 @@ a {
 .trace-step:hover .trace-node {
   border-color: rgba(var(--live-rgb), 0.6);
   background: var(--panel-2);
-  transform: translateX(2px);
   box-shadow:
     0 0 26px -8px rgba(var(--live-rgb), 0.45),
     inset 0 0 30px -14px rgba(var(--live-rgb), 0.7);
 }
 
-.trace-step:hover .trace-link-path {
-  stroke: rgba(var(--live-rgb), 0.95);
-  filter: drop-shadow(0 0 6px rgba(var(--live-rgb), 0.75));
+.trace-step:hover .trace-link {
+  background: rgba(var(--live-rgb), 0.95);
+  box-shadow: 0 0 10px 1px rgba(var(--live-rgb), 0.75);
 }
 
 .trace-step:hover .trace-label { color: #fff; }
@@ -1246,7 +1262,7 @@ a {
 }
 
 .trace-out {
-  margin-top: 2rem;
+  margin-top: 0;
   padding: 1.5rem 1.625rem 1.75rem;
   border: 1px solid var(--rule);
   border-left: 2px solid var(--live);
@@ -1279,10 +1295,12 @@ a {
   color: var(--dim);
 }
 
-/* ---- the draw ----
-   Each step fades up and its connector draws itself, staggered by index.
-   pathLength=1 on the path means dasharray:1 is the whole length whatever
-   the real geometry works out to. */
+/* ---- the draw, then the current ----
+   Each step fades up and its link grows down into it, staggered by index.
+   After that a slug of light runs link by link from the first step to the
+   outcome and every pad swells as it passes. Both use one period and are
+   offset by the step's index, so the timing is a single travelling signal
+   rather than a row of things blinking. */
 @media (prefers-reduced-motion: no-preference) {
   .trace-node,
   .trace-out {
@@ -1290,22 +1308,42 @@ a {
     animation-delay: calc(var(--i) * 130ms);
   }
 
-  .trace-link-path {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    animation: traceDraw 0.34s ease-out both;
+  .trace-link {
+    animation: traceGrow 0.3s ease-out both;
     animation-delay: calc(var(--i) * 130ms - 60ms);
   }
 
+  .trace-link::after {
+    animation: traceSlug 4.2s linear infinite;
+    animation-delay: calc(1.5s + (var(--i) - 1) * 0.4s);
+  }
+
   .trace-dot {
-    animation: traceLight 0.5s ease both;
-    animation-delay: calc(var(--i) * 130ms + 120ms);
+    animation:
+      traceLight 0.5s ease both,
+      tracePing 4.2s linear infinite;
+    animation-delay:
+      calc(var(--i) * 130ms + 120ms),
+      calc(1.5s + var(--i) * 0.4s - 0.08s);
   }
 }
 
-@keyframes traceDraw {
-  from { stroke-dashoffset: 1; }
-  to   { stroke-dashoffset: 0; }
+@keyframes traceGrow {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+
+/* 0.4s of a 4.2s period is spent crossing one link; the rest it is dark. */
+@keyframes traceSlug {
+  0%        { transform: translateY(-4px); opacity: 0; }
+  1%        { opacity: 1; }
+  9.5%      { transform: translateY(26px); opacity: 1; }
+  10.5%, 100% { transform: translateY(26px); opacity: 0; }
+}
+
+@keyframes tracePing {
+  0%, 9%, 100% { transform: scale(1); }
+  3%           { transform: scale(1.9); }
 }
 
 @keyframes traceRise {
@@ -1372,6 +1410,5 @@ a {
 
 @media (max-width: 640px) {
   .trace-node { min-width: 0; width: 100%; }
-  .trace-link { max-width: 12rem; }
   .trace-problem { padding-left: 0.875rem; }
 }
