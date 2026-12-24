@@ -75,6 +75,7 @@ uniform vec2 uMouse;
 uniform float uMouseOn;
 uniform float uShow;
 uniform float uStill;        // 1 when nothing may move
+uniform vec4 uCalm[4];       // the blocks of text: left, top, right, bottom
 
 varying vec2 vPos;
 varying vec2 vLocal;
@@ -135,6 +136,16 @@ void main() {
   // toward the bottom, so nothing is ever cut off square.
   float fade = smoothstep(0.0, 34.0, vPos.y) * (1.0 - smoothstep(uHeight - 170.0, uHeight - 12.0, vPos.y));
 
+  // How far inside a block of text this pixel is, feathered at the edges.
+  // The board runs at full strength in open space and drops back behind
+  // words, pixel by pixel, so one trace can do both along its length.
+  float hush = 0.0;
+  for (int i = 0; i < 4; i++) {
+    vec2 lo = smoothstep(uCalm[i].xy - 28.0, uCalm[i].xy, vPos);
+    vec2 hi = 1.0 - smoothstep(uCalm[i].zw, uCalm[i].zw + 28.0, vPos);
+    hush = max(hush, lo.x * lo.y * hi.x * hi.y);
+  }
+
   float depth = depthOf(vPos.y);
   vec3 base = hue(depth);
   vec3 hot = mix(base, vec3(1.0), 0.8);
@@ -152,7 +163,7 @@ void main() {
     float tip = comet(vHead - s, 9.0);
     float wave = comet(vFront - s, 150.0);
     float lit = (pulse + wave * 1.15) * live;
-    a = core * (0.13 + 0.34 * near + lit) + glow * (lit * 0.55 + near * 0.05);
+    a = core * (0.19 + 0.34 * near + lit) + glow * (lit * 0.55 + near * 0.05);
     col = mix(base, hot, clamp(tip + wave * 0.55, 0.0, 1.0) * live);
   } else if (kind < 1.5 || kind > 2.5) {
     // A pad: a small ring at the end of a trace. A quiet one (kind 3, used
@@ -164,8 +175,8 @@ void main() {
     float f = max(flash(since), flash(sinceWave)) * live;
     float ring = 1.0 - smoothstep(0.7 - aa, 0.7 + aa, abs(r - 3.2));
     float heart = 1.0 - smoothstep(1.1, 2.1, r);
-    float rings = (ping(r, since, aa) + ping(r, sinceWave, aa)) * live * loud;
-    a = ring * (0.36 + 0.30 * near + f * 0.9) + heart * f + rings * 0.7 + exp(-r * r / 42.0) * f * 0.55 * loud;
+    float rings = (ping(r, since, aa) + ping(r, sinceWave, aa)) * live * loud * (1.0 - hush);
+    a = ring * (0.48 + 0.30 * near + f * 0.9) + heart * f + rings * 0.7 + exp(-r * r / 42.0) * f * 0.55 * loud;
     col = mix(base, hot, f * 0.7);
   } else {
     // The outline of a component a bundle runs into. It lights when the
@@ -176,13 +187,13 @@ void main() {
     float since = (vHead - vWave.w) / vWave.x;
     float sinceWave = (vFront - vWave.w) / ${BURST_SPEED.toFixed(1)};
     float f = max(flash(since), flash(sinceWave)) * live;
-    a = core * (0.26 + 0.30 * near + f * 0.85) + glow * f * 0.5;
+    a = core * (0.36 + 0.30 * near + f * 0.85) + glow * f * 0.5;
     col = mix(base, hot, f * 0.6);
   }
 
   // Blue and violet read darker than green at the same strength, so the
   // lower part of the board is lifted a little to match the top.
-  a *= vKind.y * fade * uShow * (1.0 + 0.3 * smoothstep(0.2, 0.9, depth));
+  a *= vKind.y * fade * uShow * (1.0 + 0.5 * smoothstep(0.2, 0.9, depth)) * mix(1.0, 0.5, hush);
   // Premultiplied, a little less alpha than colour, so where glows overlap
   // they add up instead of covering one another.
   gl_FragColor = vec4(col * a, a * 0.85);
@@ -193,6 +204,22 @@ export type CircuitHandle = {
   destroy: () => void;
   /** Send a wave of light down the board, starting at this x in the canvas. */
   burst: (x: number) => void;
+};
+
+/**
+ * Where the section's content is, in canvas pixels, so the board can be
+ * routed round it. None of it moves when a different situation is picked,
+ * so the board never has to be routed again for that.
+ */
+export type Zones = {
+  /** Left and right edge of the text column. */
+  col: [number, number];
+  /** From this x to the column's right edge, nothing stands under the buttons. */
+  openFrom: number;
+  /** Top and bottom of the block of situation buttons. */
+  pick: [number, number];
+  /** Blocks of text, as left, top, right, bottom: at most four. */
+  calm: [number, number, number, number][];
 };
 
 type Pt = [number, number];
@@ -212,12 +239,14 @@ function seeded(seed: number) {
 /**
  * Route a board for a canvas of this size and return it as triangles.
  *
- * `calm` is the stretch of the width the section's text stands in. Bundles
- * there are fainter, stop before the steps, never end in a component and
- * have pads that do not throw rings, so the lights are busiest in the
- * margins and never fight the words.
+ * A bundle is one of three kinds, by where it comes down:
+ * - in a margin, beside the text column: it may run the whole height;
+ * - in the open part of the column, to the right of the steps and the
+ *   outcome, where nothing stands under the buttons: it runs down into
+ *   that space and ends there;
+ * - over the text itself: it stops short, above the buttons.
  */
-function route(W: number, H: number, calm: [number, number]) {
+function route(W: number, H: number, z: Zones) {
   // The same board every visit at a given width; a new one only when the
   // width changes enough to need different routing.
   const rand = seeded(90210 + Math.round(W / 60));
@@ -298,26 +327,40 @@ function route(W: number, H: number, calm: [number, number]) {
   let x = 20 + rand() * 34;
   let gapBefore = 60;
 
+  // The stretch of the column with nothing under the buttons. It is the
+  // emptiest part of the section, so the board is packed closer there.
+  const inOpen = (at: number) =>
+    at > z.openFrom && at < z.col[1] + 40 && z.openFrom < z.col[1] - 60;
+
   while (x < W - 24) {
-    const n = sizes[Math.floor(rand() * sizes.length)];
+    const packed = inOpen(x);
+    const n = packed
+      ? 1 + Math.floor(rand() * 4)
+      : sizes[Math.floor(rand() * sizes.length)];
     const width = (n - 1) * PITCH;
     if (x + width > W - 16) break;
-    const gapAfter = 46 + rand() * 88;
+    const gapAfter = packed ? 40 + rand() * 52 : 46 + rand() * 88;
 
-    // Behind the text (or hard up against its edge), or out in the margin?
-    const quiet = x + width > calm[0] - 40 && x < calm[1] + 40;
+    const margin = x + width < z.col[0] - 40 || x > z.col[1] + 40;
+    const open = !margin && packed;
+    const quiet = !margin && !open;
 
-    // How far the bundle runs, with more short ones than long, so the board
-    // is busiest near the top and thins out further down.
-    // Behind the text they stop above the situation buttons, clear of the
-    // line that changes with every pick.
-    const depth = H * (quiet ? 0.09 + 0.3 * Math.pow(rand(), 1.3) : 0.22 + 0.7 * Math.pow(rand(), 1.3));
+    // How far the bundle runs.
+    const floor = H * 0.93;
+    const depth = margin
+      ? H * (0.3 + 0.63 * Math.pow(rand(), 1.1))
+      : open
+        ? z.pick[1] + 70 + Math.max(0, floor - z.pick[1] - 70) * Math.pow(rand(), 0.8)
+        : 58 + Math.max(0, z.pick[0] - 78) * Math.pow(rand(), 1.2);
     const speed = 150 + rand() * 230;
     const tail = speed * 0.3;
-    const spacing = Math.max(speed * (3 + rand() * 6), depth + tail * 6 + 120);
+    // seconds between one pulse and the next
+    const every = open ? 3.4 + rand() * 4.6 : 3 + rand() * 6;
+    const spacing = Math.max(speed * every, depth + tail * 6 + 120);
     const phase = rand();
     const lag = (rand() < 0.5 ? -1 : 1) * (18 + rand() * 18); // px each neighbour runs behind
-    const gain = (rand() < 0.28 ? 0.5 : 1) * (quiet ? 0.62 : 1); // some bundles sit further back
+    // some bundles sit further back, though none of those in the open space
+    const gain = (!open && rand() < 0.28 ? 0.5 : 1) * (quiet ? 0.8 : 1);
 
     // Up to two sideways moves, each kept inside half the free space to
     // that side so two bundles can never meet.
@@ -326,7 +369,9 @@ function route(W: number, H: number, calm: [number, number]) {
     let moved = 0;
     while (jogs.length < 2 && y < depth - 90 && rand() < 0.72) {
       const dir = rand() < 0.5 ? -1 : 1;
-      const room = (dir < 0 ? gapBefore : gapAfter) / 2 - 10 + dir * -moved;
+      let room = (dir < 0 ? gapBefore : gapAfter) / 2 - 10 + dir * -moved;
+      // a bundle in the open part of the column must not wander back over the steps
+      if (open && dir < 0) room = Math.min(room, x + moved - z.openFrom - 8);
       const steps = Math.min(1 + Math.floor(rand() * 3), Math.floor(room / PITCH));
       if (steps < 1) break;
       const dx = dir * steps * PITCH;
@@ -340,7 +385,11 @@ function route(W: number, H: number, calm: [number, number]) {
 
     // A bundle of three or more may run into a component; otherwise its
     // traces end one after another on a stair of pads.
-    const chip = !quiet && n >= 3 && rand() < 0.5 && depth < H - 190;
+    const chip = !quiet && n >= 3 && rand() < (open ? 0.62 : 0.5) && depth < H - 190;
+    // A pad that lands behind a block of text stays quiet whatever its bundle.
+    const hushed = (px: number, py: number) =>
+      quiet ||
+      z.calm.some((r) => px > r[0] - 16 && px < r[2] + 16 && py > r[1] - 16 && py < r[3] + 16);
     const stair = (rand() < 0.5 ? -1 : 1) * (9 + rand() * 13);
     const bottom = Math.max(depth, lastTurn + 30 + Math.abs(stair) * (n - 1));
 
@@ -361,12 +410,13 @@ function route(W: number, H: number, calm: [number, number]) {
       const len = ribbon(pts, 0, wave, 0, gain, x0);
       wave[3] = len;
       ends.push({ x: cx, y: end, len, wave });
-      if (!chip) pad(cx, end, [wave[0], wave[1], wave[2], len], gain, x0, quiet);
+      if (!chip) pad(cx, end, [wave[0], wave[1], wave[2], len], gain, x0, hushed(cx, end));
 
       // Now and then the outermost trace throws a branch to a pad of its own.
       const outer = i === 0 || i === n - 1;
       const side = i === 0 ? -1 : 1;
-      const room = (side < 0 ? gapBefore : gapAfter) / 2 - 12 + side * -moved;
+      let room = (side < 0 ? gapBefore : gapAfter) / 2 - 12 + side * -moved;
+      if (open && side < 0) room = Math.min(room, cx - z.openFrom - 8);
       if (outer && !chip && room > 16 && end - lastTurn > 90 && rand() < 0.3) {
         const reach = Math.min(room, 14 + rand() * 26);
         const from = lastTurn + 14 + rand() * (end - lastTurn - 80);
@@ -375,7 +425,11 @@ function route(W: number, H: number, calm: [number, number]) {
         const s0 = len - (end - from);
         const twig: Pt[] = [[cx, from], [cx + side * reach, from + reach], [cx + side * reach, from + reach + run]];
         const twigLen = ribbon(twig, s0, wave, 0, gain, x0);
-        pad(cx + side * reach, from + reach + run, [wave[0], wave[1], wave[2], twigLen], gain, x0, quiet);
+        pad(
+          cx + side * reach, from + reach + run,
+          [wave[0], wave[1], wave[2], twigLen], gain, x0,
+          hushed(cx + side * reach, from + reach + run)
+        );
       }
     }
 
@@ -420,8 +474,8 @@ function compile(gl: WebGLRenderingContext, type: number, src: string) {
 export function startCircuit(
   canvas: HTMLCanvasElement,
   reduced: boolean,
-  /** Left and right edge of the section's text, in canvas pixels. */
-  textSpan: () => [number, number]
+  /** Measures where the section's content is. Asked again on every resize. */
+  measure: () => Zones
 ): CircuitHandle | null {
   let gl: WebGLRenderingContext | null = null;
   let program: WebGLProgram | null = null;
@@ -442,6 +496,7 @@ export function startCircuit(
   let show = reduced ? 1 : 0;
   let burstAt = -1000;
   let burstX = 0;
+  const calm = new Float32Array(16);
   const mouse = { x: -9999, y: -9999, on: 0, want: 0 };
 
   function layout() {
@@ -463,7 +518,10 @@ export function startCircuit(
     // Route again only when the size has really changed; a scrollbar coming
     // and going should not redraw the board.
     if (Math.abs(cssW - routedW) > 12 || Math.abs(cssH - routedH) > 40) {
-      const data = route(cssW, cssH, textSpan());
+      const zones = measure();
+      calm.fill(-9999);
+      zones.calm.slice(0, 4).forEach((r, i) => calm.set(r, i * 4));
+      const data = route(cssW, cssH, zones);
       count = data.length / 12;
       routedW = cssW;
       routedH = cssH;
@@ -498,6 +556,7 @@ export function startCircuit(
     ]) {
       u[name] = gl.getUniformLocation(program, name);
     }
+    u.uCalm = gl.getUniformLocation(program, "uCalm[0]");
 
     buffer = gl.createBuffer();
     routedW = 0;
@@ -530,6 +589,7 @@ export function startCircuit(
     gl.uniform1f(u.uMouseOn, mouse.on);
     gl.uniform1f(u.uShow, show);
     gl.uniform1f(u.uStill, reduced ? 1 : 0);
+    gl.uniform4fv(u.uCalm, calm);
     gl.drawArrays(gl.TRIANGLES, 0, count);
   }
 
