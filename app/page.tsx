@@ -1,3 +1,4 @@
+import Globe from "./globe";
 import SiteHeader from "./site-header";
 import Swarm from "./swarm";
 import Systems from "./systems";
@@ -160,6 +161,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <Globe />
 
       <section className="close">
         <div className="col">

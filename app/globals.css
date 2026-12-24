@@ -304,6 +304,9 @@ a {
      for screen readers. TypeHead sees the same media query and never starts
      a timer, so the heading is simply present from the first paint. */
   .swarm-label .caret { display: none; }
+  /* The globe is drawn once and stands still, so there is nothing to drag. */
+  .globe-canvas { cursor: default; }
+  .globe-key li:last-child { display: none; }
   .sec-type-vis { display: none; }
   .sec-type .sr-only {
     position: static;
@@ -989,6 +992,204 @@ a {
 }
 
 /* ============================================================
+   ON YOUR CLOCK — the visitor's own time, and a globe turned to
+   face their time zone. --heat marks the visitor on it, the way
+   it marks every other human touch on the page.
+   ============================================================ */
+
+.clock { padding: 7rem 0 0; }
+
+.clock-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: 2rem;
+}
+
+/* No WebGL: the copy stands by itself. */
+.clock-grid.no-globe { grid-template-columns: minmax(0, 1fr); }
+.clock-grid.no-globe .globe-wrap { display: none; }
+
+/* Filled in by script. Hidden rather than absent until then, so nothing
+   under it moves when the numbers arrive. */
+.clock-read { visibility: hidden; }
+.clock-read.is-live { visibility: visible; }
+
+.clock-kicker {
+  margin: 0 0 0.875rem;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--live);
+}
+
+.clock-time {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(3.5rem, 8.4vw, 6rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+/* Seconds in the fixed-width face: they change every second, and in the
+   display face each digit is a different width, so the line would twitch. */
+.clock-sec {
+  margin-left: 0.1em;
+  font-family: var(--mono);
+  font-weight: 400;
+  font-size: 0.34em;
+  letter-spacing: 0;
+  color: var(--dim);
+}
+
+.clock-period {
+  margin-left: 0.6em;
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 0.2em;
+  letter-spacing: 0.16em;
+  color: var(--live);
+}
+
+.clock-zone {
+  margin: 1.125rem 0 0;
+  min-height: 1.7em;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  line-height: 1.7;
+  color: var(--dim);
+}
+
+.clock-line {
+  margin: 2.25rem 0 0;
+  max-width: 27ch;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.clock-note {
+  margin: 1rem 0 0;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  line-height: 1.7;
+  color: var(--dim);
+}
+
+.globe-wrap { min-width: 0; }
+
+/* Clipped, so a label dragged right out to the edge cannot widen the page. */
+.globe-stage {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  aspect-ratio: 1;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+/* With room to spare beside the column, the globe takes some of it. */
+@media (min-width: 1280px) {
+  .globe-stage {
+    width: calc(100% + 6rem);
+    max-width: none;
+    margin: 0 -6rem 0 0;
+  }
+}
+
+.globe-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  /* A sideways drag turns the globe; up and down still scrolls the page. */
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.globe-canvas.is-dragging { cursor: grabbing; }
+
+/* Rides on the head of the pin: the script moves this point every frame
+   and the box sits centred over it. --nudge slides the box back in when the
+   pin is close to either side of the stage. */
+.globe-tag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.globe-tag-box {
+  position: absolute;
+  left: 0;
+  bottom: 14px;
+  transform: translateX(calc(-50% + var(--nudge, 0px)));
+  padding: 0.3125rem 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  white-space: nowrap;
+  color: var(--text);
+  background: rgba(7, 11, 18, 0.84);
+  border: 1px solid rgba(255, 122, 92, 0.6);
+}
+
+.globe-key {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.5rem;
+  list-style: none;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.globe-key li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.globe-key i {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.key-you {
+  background: var(--heat);
+  box-shadow: 0 0 0 3px rgba(255, 122, 92, 0.18);
+}
+
+/* Half day, half night: the two colours the land is drawn in. */
+.key-sun { background: linear-gradient(90deg, var(--live) 50%, var(--build) 50%); }
+
+.key-drag {
+  position: relative;
+  border: 1px solid var(--dim);
+  background: none;
+}
+
+/* ============================================================
    CLOSE
    ============================================================ */
 
@@ -1478,4 +1679,20 @@ a {
 @media (max-width: 639px) {
   .hero { padding: calc(70px + 210px + 2.5rem) 0 4rem; }
   .swarm-label { top: calc(70px + 210px + 0.25rem); }
+}
+
+/* The globe goes under the copy once there is no room beside it, and on a
+   phone it runs out to the edges of the screen to stay a decent size. */
+@media (max-width: 899px) {
+  .clock-grid { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .clock-line { max-width: 34ch; }
+  .globe-stage { max-width: 480px; }
+}
+
+@media (max-width: 520px) {
+  .globe-stage {
+    width: calc(100% + 2 * var(--pad));
+    max-width: none;
+    margin-left: calc(-1 * var(--pad));
+  }
 }
