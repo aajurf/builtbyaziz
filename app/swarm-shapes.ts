@@ -248,10 +248,9 @@ function lens(): Prim[] {
     prims.push(seg(v[k], [0.58 * Math.cos(a), 0.58 * Math.sin(a), 0.05], 1));
   }
 
-  // what it is looking through, and the light on the glass
+  // what it is looking through
   prims.push(ring([0, 0, 0.14], 0.13, 2.1));
   prims.push(disc([0, 0, 0.18], 0.036, 2.2));
-  prims.push(ring([0, 0, 0.12], 0.46, 2.3, (120 * Math.PI) / 180, (158 * Math.PI) / 180));
 
   // detection box: four corners and the ticks of a reticle
   const bx = 0.93;
