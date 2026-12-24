@@ -63,7 +63,8 @@ export default function RootLayout({
     >
       <body>
         {/* Typed headings render empty until their effect runs, so without JS
-            they would be blank. Fall back to the plain text instead. */}
+            they would be blank. Fall back to the plain text instead. The
+            clock readout and the globe are nothing without JS, so they go. */}
         <noscript>
           <style>{`
             .sec-type-vis { display: none !important; }
@@ -73,6 +74,7 @@ export default function RootLayout({
               margin: 0 !important; clip-path: none !important;
               white-space: normal !important;
             }
+            .clock-read, .globe-wrap { display: none !important; }
           `}</style>
         </noscript>
         {children}

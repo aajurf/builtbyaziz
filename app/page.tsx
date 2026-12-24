@@ -1,5 +1,6 @@
+import Globe from "./globe";
 import SiteHeader from "./site-header";
-import PipelineCanvas from "./pipeline-canvas";
+import Swarm from "./swarm";
 import Systems from "./systems";
 import Trace from "./trace";
 import TraceField from "./trace-field";
@@ -28,7 +29,7 @@ export default function Home() {
       <SiteHeader />
 
       <section className="hero" id="top">
-        <PipelineCanvas />
+        <Swarm />
         <div className="hero-inner col">
           <p className="kicker">Automation and AI infrastructure</p>
           <h1 className="name">
@@ -160,6 +161,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <Globe />
 
       <section className="close">
         <div className="col">
