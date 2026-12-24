@@ -1,7 +1,8 @@
 export type Area = "automation" | "ai" | "product" | "vision";
 
 /**
- * "proven" means there is delivered work behind it and the entry names it.
+ * "proven" means there is delivered work behind it and the entry describes
+ * it. Builds are described by what they are or do, never by product name.
  * "building" means the build exists and is tested but has not launched, and
  * the entry says so in as many words.
  * "ready" means I build it but have nothing public to point at yet — the
@@ -93,7 +94,7 @@ export const CAPS: Capability[] = [
       "Outreach drafted for a person to send — nothing goes out by itself",
     ],
     provenIn:
-      "ARGUS — my own opportunity engine, in production: it reads public sources every day and queues what is worth a call.",
+      "An opportunity engine of my own, in production: it reads public sources every day and queues what is worth a call.",
   },
 
   {
@@ -124,7 +125,7 @@ export const CAPS: Capability[] = [
       "Health checks after the release, and a tested way back",
     ],
     provenIn:
-      "ARGUS Realty and the systems beside it — every release passes the full suite and a staging run first, with production backed up before it changes.",
+      "A production platform and the systems beside it: every release passes the full suite and a staging run first, with production backed up before it changes.",
   },
 
   // ---------- ai and agents ----------
@@ -156,7 +157,7 @@ export const CAPS: Capability[] = [
       "Reachable over a private network, not the public internet",
     ],
     provenIn:
-      "Command Vault — people and agents on one source of truth, syncing both ways every two minutes.",
+      "A knowledge layer with people and agents on one source of truth, syncing both ways every two minutes.",
   },
   {
     area: "ai",
@@ -171,7 +172,7 @@ export const CAPS: Capability[] = [
       "Your provider account and your key — the inference bill stays yours",
     ],
     provenIn:
-      "AI Lead Triage — the Industry field empty on every demo record, and it still knew which one was an eleven-practice dental group against a compliance deadline.",
+      "A triage build that, with the Industry field empty on every demo record, still knew which one was an eleven-practice dental group against a compliance deadline.",
   },
   {
     area: "ai",
@@ -215,7 +216,7 @@ export const CAPS: Capability[] = [
       "Calendar, pricing, guest records and the revenue view",
     ],
     provenIn:
-      "Mustaqir SA — guest booking and full portfolio administration in a single platform.",
+      "A short-stay rental platform for the Saudi market: guest booking and full portfolio administration in a single system.",
   },
   {
     area: "product",
@@ -245,7 +246,7 @@ export const CAPS: Capability[] = [
       "Usage metered per operation where that is the model",
     ],
     provenIn:
-      "Owner portals and the Pinnaclicks platform — queue architecture, credit metering and live reporting.",
+      "Owner portals and a publishing platform, with queue architecture, credit metering and live reporting.",
   },
 
   {
@@ -261,7 +262,7 @@ export const CAPS: Capability[] = [
       "Connects to the customer's own website and client records",
     ],
     provenIn:
-      "ARGUS Realty — a seller-acquisition platform for independent real-estate agencies, in production with its first brokerage.",
+      "A seller-acquisition platform for independent real-estate agencies, in production with its first brokerage.",
   },
   {
     area: "product",
@@ -276,7 +277,7 @@ export const CAPS: Capability[] = [
       "Claim codes, so marketplace buyers get the same access",
     ],
     provenIn:
-      "CAPABIX — my own venture. Commerce and academy built and tested end to end; not launched yet.",
+      "A venture of my own. Commerce and academy built and tested end to end; not launched yet.",
   },
   {
     area: "product",
@@ -291,7 +292,7 @@ export const CAPS: Capability[] = [
       "Margin per channel, and a gate that blocks publishing until ready",
     ],
     provenIn:
-      "CAPABIX — the operating system behind its kits. Built and tested; not launched yet.",
+      "The operating system behind my own line of physical kits. Built and tested; not launched yet.",
   },
 
   // ---------- vision ----------
@@ -323,7 +324,7 @@ export const CAPS: Capability[] = [
       "Per-deployment licensing and update path",
     ],
     provenIn:
-      "Qamara Intel — detection and spatial anchoring, deployed and running on site.",
+      "A monitoring platform with detection and spatial anchoring, deployed and running on site.",
   },
   {
     area: "vision",

@@ -11,8 +11,9 @@ type Scenario = {
   steps: string[];
   outcome: string;
   /**
-   * "proven" must name the delivered build in `from`. "building" names a
-   * build that exists and is tested but has not launched. "ready" says plainly
+   * "proven" must describe the delivered build in `from`, by what it is or
+   * does and never by product name. "building" describes a build that exists
+   * and is tested but has not launched. "ready" says plainly
    * that there is nothing public to point at — no scenario here implies work
    * that does not exist.
    */
@@ -71,7 +72,7 @@ const SCENARIOS: Scenario[] = [
     outcome:
       "A product your customers log into, metered per use, with the heavy work off the critical path.",
     proof: "proven",
-    from: "Pinnaclicks — queue architecture, credit metering and multi-platform publishing",
+    from: "a publishing platform with queue architecture, credit metering and output to several platforms",
   },
   {
     id: "bookings",
@@ -82,7 +83,7 @@ const SCENARIOS: Scenario[] = [
     outcome:
       "Guests book themselves in while you run every unit in the portfolio from one screen.",
     proof: "proven",
-    from: "Mustaqir SA — a short-stay platform for the Saudi market, guest booking and full portfolio administration in one system",
+    from: "a short-stay rental platform for the Saudi market, with guest booking and full portfolio administration in one system",
   },
   {
     id: "agents",
@@ -93,7 +94,7 @@ const SCENARIOS: Scenario[] = [
     outcome:
       "Agents working from one source of truth, acting in your systems, handing to a person when it matters.",
     proof: "proven",
-    from: "Command Vault — people and agents on one source of truth",
+    from: "a knowledge layer with people and agents on one source of truth",
   },
   {
     id: "payments",
@@ -113,7 +114,7 @@ const SCENARIOS: Scenario[] = [
     steps: ["Camera", "Edge inference", "Ensemble vote", "Rules layer", "Anchor", "Alert"],
     outcome: "Detection running on your own hardware. Footage never leaves the building.",
     proof: "proven",
-    from: "Qamara Intel — detection and spatial anchoring, running on site",
+    from: "a monitoring platform with detection and spatial anchoring, running on site",
   },
   {
     id: "pipeline",
@@ -124,7 +125,7 @@ const SCENARIOS: Scenario[] = [
     outcome:
       "A ranked queue of real demand every morning, with the first message already drafted.",
     proof: "proven",
-    from: "ARGUS — my own opportunity engine, in production",
+    from: "an opportunity engine of my own, in production",
   },
   {
     id: "listings",
@@ -135,7 +136,7 @@ const SCENARIOS: Scenario[] = [
     outcome:
       "A daily list of likely sellers, each with why now, who decides and the evidence behind it.",
     proof: "proven",
-    from: "ARGUS Realty — in production with its first brokerage",
+    from: "a seller-acquisition platform, in production with its first brokerage",
   },
   {
     id: "kits",
@@ -146,7 +147,7 @@ const SCENARIOS: Scenario[] = [
     outcome:
       "Nothing goes on sale until it can actually be built, at a margin you have already seen.",
     proof: "building",
-    from: "CAPABIX — my own venture, tested end to end, not launched yet",
+    from: "a venture of my own, tested end to end, not launched yet",
   },
   {
     id: "deadlines",
@@ -177,7 +178,7 @@ const SCENARIOS: Scenario[] = [
     steps: ["Commit", "Build", "Test suite", "Smoke run", "Gate", "Deploy"],
     outcome: "A pipeline that blocks the release, instead of a customer finding the bug for you.",
     proof: "proven",
-    from: "ARGUS Realty — every release passes the full suite and a staging run before production",
+    from: "a production platform where every release passes the full suite and a staging run first",
   },
 ];
 

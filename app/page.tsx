@@ -81,8 +81,8 @@ export default function Home() {
           />
           <p className="sec-intro">
             What I build, and what you end up with. Pick any line to read it.
-            Most of it has shipped already — where it has, the readout names
-            the build it came out of.
+            Most of it has shipped already — where it has, the readout says
+            what build it came out of.
           </p>
           <Systems />
         </div>
@@ -99,7 +99,7 @@ export default function Home() {
           />
           <p className="sec-intro">
             Pick the one that sounds like your week. Most of these are pipelines
-            I have already built and run — where one is, the outcome names the
+            I have already built and run — where one is, the outcome says what
             build it came out of.
           </p>
           <Trace />
