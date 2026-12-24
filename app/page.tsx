@@ -112,9 +112,17 @@ export default function Home() {
           <ul className="explore-grid">
             {EXPLORING.map((e, i) => (
               <li className="explore-item" key={e.label}>
-                <span className="explore-idx" aria-hidden="true">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
+                <div className="explore-bar">
+                  <span className="explore-idx" aria-hidden="true">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  {e.status ? (
+                    <span className="tile-state is-building explore-state">
+                      <span className="led-sm" aria-hidden="true" />
+                      {e.status}
+                    </span>
+                  ) : null}
+                </div>
                 <h3>{e.label}</h3>
                 <p>{e.note}</p>
               </li>
