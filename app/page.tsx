@@ -79,8 +79,9 @@ export default function Home() {
             meta={`${areas} areas · ${CAPS.length} capabilities`}
           />
           <p className="sec-intro">
-            What I build, and what you end up with. Most of it has shipped
-            already — where it has, the tile names the build it came out of.
+            What I build, and what you end up with. Pick any line to read it.
+            Most of it has shipped already — where it has, the readout names
+            the build it came out of.
           </p>
           <Systems />
         </div>
