@@ -342,8 +342,11 @@ export const CAPS: Capability[] = [
   },
 ];
 
-/** Areas I am building into next. Named by area, not by client or product. */
-export const EXPLORING: { label: string; note: string }[] = [
+/**
+ * Areas I am building into next. Named by area, not by client or product.
+ * `status` marks one where the work has already started.
+ */
+export const EXPLORING: { label: string; note: string; status?: string }[] = [
   {
     label: "AR and spatial vision",
     note: "Detections anchored to real-world position and drawn in place on a live camera feed.",
@@ -362,6 +365,7 @@ export const EXPLORING: { label: string; note: string }[] = [
   },
   {
     label: "Systems that brief each other",
+    status: "In progress",
     note: "Separate engines handing their findings to one another, so one system's output becomes the next one's starting point.",
   },
 ];

@@ -845,8 +845,9 @@ a {
 
 /* ============================================================
    EXPLORING — areas, not products. Same hairline grid as the
-   systems tiles so it reads as one family, but quieter: no state
-   LEDs, nothing to click, because none of it has shipped.
+   systems tiles so it reads as one family, but quieter: nothing
+   to click, because none of it has shipped. An area where the
+   work has started carries the blue build LED, and only that.
    ============================================================ */
 
 .explore {
@@ -883,6 +884,19 @@ a {
   font-size: 0.75rem;
   letter-spacing: 0.16em;
   color: var(--live);
+}
+
+.explore-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+.explore-state {
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 
 .explore-item h3 {
