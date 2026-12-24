@@ -116,32 +116,39 @@ a {
 .mark {
   display: inline-flex;
   align-items: center;
-  gap: 0.625rem;
   text-decoration: none;
   color: var(--text);
   font-weight: 500;
 }
 
-.mark-dot {
-  width: 7px; height: 7px;
-  background: var(--live);
-  flex: none;
-  /* never off — the glow breathes around a square that stays lit */
-  animation: markBreathe 2.8s ease-in-out infinite;
+/* The name carries its own light: every few seconds a green glow runs
+   through it letter by letter and each letter settles back to white. The
+   whole cycle is one keyframe set, started a little later on each letter. */
+.mark-name { display: inline-flex; }
+
+.mark-name span {
+  animation: markRun 6.4s linear infinite;
+  animation-delay: calc(var(--i) * 80ms);
 }
 
-@keyframes markBreathe {
-  0%, 100% {
-    box-shadow:
-      0 0 0 1px rgba(var(--live-rgb), 0.18),
-      0 0 6px 0 rgba(var(--live-rgb), 0.35);
-    opacity: 0.78;
+@keyframes markRun {
+  0% {
+    color: var(--text);
+    text-shadow: 0 0 0 rgba(var(--live-rgb), 0);
   }
-  50% {
-    box-shadow:
-      0 0 0 3px rgba(var(--live-rgb), 0.16),
-      0 0 16px 2px rgba(var(--live-rgb), 0.75);
-    opacity: 1;
+  2.5% {
+    color: var(--live);
+    text-shadow:
+      0 0 12px rgba(var(--live-rgb), 0.95),
+      0 0 3px rgba(var(--live-rgb), 0.8);
+  }
+  6% {
+    color: var(--live);
+    text-shadow: 0 0 8px rgba(var(--live-rgb), 0.55);
+  }
+  15%, 100% {
+    color: var(--text);
+    text-shadow: 0 0 0 rgba(var(--live-rgb), 0);
   }
 }
 
@@ -287,7 +294,7 @@ a {
   /* Kill every pulse, but leave the LEDs lit — the colour is information,
      the blinking is decoration. The caret goes entirely: with typing
      disabled in JS there is nothing left for it to point at. */
-  .mark-dot,
+  .mark-name span,
   .sec-idx,
   .tile-state .led-sm {
     animation: none;
@@ -295,7 +302,6 @@ a {
   /* The travelling sparks are pure motion with no information in them,
      so they go entirely rather than being slowed down. */
   .tf-spark { display: none; }
-  .mark-dot { opacity: 1; box-shadow: 0 0 6px 0 rgba(var(--live-rgb), 0.5); }
   .tile-state.is-proven .led-sm { box-shadow: 0 0 0 3px rgba(var(--live-rgb), 0.15); }
   .tile-state.is-building .led-sm { box-shadow: 0 0 0 3px rgba(var(--build-rgb), 0.15); }
   .tile-state.is-ready .led-sm { box-shadow: 0 0 0 3px rgba(var(--order-rgb), 0.15); }
