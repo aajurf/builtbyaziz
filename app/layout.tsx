@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Aziz Eljurf — Automation and AI infrastructure",
     description:
-      "White-label automation builds for agencies. Eight systems shipped, four running in production.",
+      "White-label automation, AI and full-stack builds for agencies. Fixed scope, fixed price, in your time zone.",
     url: SITE,
     siteName: "Built by Aziz",
     locale: "en_US",
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Aziz Eljurf — Automation and AI infrastructure",
     description:
-      "White-label automation builds for agencies. Eight systems shipped, four running in production.",
+      "White-label automation, AI and full-stack builds for agencies. Fixed scope, fixed price, in your time zone.",
     images: ["/og.png"],
   },
   robots: { index: true, follow: true },

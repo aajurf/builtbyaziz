@@ -2,10 +2,12 @@ export type Area = "automation" | "ai" | "product" | "vision";
 
 /**
  * "proven" means there is delivered work behind it and the entry names it.
+ * "building" means the build exists and is tested but has not launched, and
+ * the entry says so in as many words.
  * "ready" means I build it but have nothing public to point at yet — the
  * distinction is deliberate, so nothing here reads as a claim it isn't.
  */
-export type Proof = "proven" | "ready";
+export type Proof = "proven" | "building" | "ready";
 
 export type Capability = {
   area: Area;
@@ -15,7 +17,7 @@ export type Capability = {
   outcome: string;
   /** Concrete deliverables, shown when the tile opens. */
   delivers: string[];
-  /** The real build behind it. Only set when proof is "proven". */
+  /** The real build behind it. Set for "proven" and "building", never "ready". */
   provenIn?: string;
 };
 
@@ -28,6 +30,7 @@ export const AREA_LABEL: Record<Area, string> = {
 
 export const PROOF_LABEL: Record<Proof, string> = {
   proven: "Built and running",
+  building: "In build",
   ready: "Built to order",
 };
 
@@ -75,6 +78,22 @@ export const CAPS: Capability[] = [
       "Reports delivered where the team already looks",
       "Retries and alerting, so a silent failure stays impossible",
     ],
+  },
+
+  {
+    area: "automation",
+    proof: "proven",
+    title: "Opportunity intelligence engines",
+    outcome:
+      "A ranked queue of real commercial demand every morning, with the outreach already drafted for a person to send.",
+    delivers: [
+      "Scheduled readers over public sources, each on its own interval",
+      "Deduplication, so one opportunity is one record however often it appears",
+      "Ranking by how quickly it can turn into revenue",
+      "Outreach drafted for a person to send — nothing goes out by itself",
+    ],
+    provenIn:
+      "ARGUS — my own opportunity engine, in production: it reads public sources every day and queues what is worth a call.",
   },
 
   // ---------- ai and agents ----------
@@ -196,6 +215,52 @@ export const CAPS: Capability[] = [
     ],
     provenIn:
       "Owner portals and the Pinnaclicks platform — queue architecture, credit metering and live reporting.",
+  },
+
+  {
+    area: "product",
+    proof: "proven",
+    title: "Multi-tenant platforms for a whole industry",
+    outcome:
+      "One platform licensed to many customers, each with its own brand, people, permissions and data.",
+    delivers: [
+      "Tenant isolation: every customer's data, roles and branding kept apart",
+      "Daily readers that turn public records into ranked leads",
+      "Every lead carries why now, who decides and the evidence",
+      "Connects to the customer's own website and client records",
+    ],
+    provenIn:
+      "ARGUS Realty — a seller-acquisition platform for independent real-estate agencies, in production with its first brokerage.",
+  },
+  {
+    area: "product",
+    proof: "building",
+    title: "Commerce in English and Arabic",
+    outcome:
+      "A storefront in two languages, right-to-left done properly, where buying the product unlocks the course that goes with it.",
+    delivers: [
+      "English and Arabic storefront with true right-to-left layout",
+      "Kits and bundles priced and stocked as real inventory",
+      "A course library unlocked by what the customer owns",
+      "Claim codes, so marketplace buyers get the same access",
+    ],
+    provenIn:
+      "CAPABIX — my own venture. Commerce and academy built and tested end to end; not launched yet.",
+  },
+  {
+    area: "product",
+    proof: "building",
+    title: "Operations engines for physical products",
+    outcome:
+      "From bill of materials to sellable stock, with the margin on every channel known before anything is published.",
+    delivers: [
+      "Versioned bills of materials, with substitutes",
+      "Component stock, reservations and what to reorder",
+      "Assembly batches through quality control into sellable stock",
+      "Margin per channel, and a gate that blocks publishing until ready",
+    ],
+    provenIn:
+      "CAPABIX — the operating system behind its kits. Built and tested; not launched yet.",
   },
 
   // ---------- vision ----------

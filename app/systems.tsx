@@ -116,7 +116,7 @@ export default function Systems() {
                     </div>
                     {c.provenIn ? (
                       <div className="tel-row is-outcome">
-                        <dt>Proven in</dt>
+                        <dt>{c.proof === "building" ? "In build" : "Proven in"}</dt>
                         <dd>{c.provenIn}</dd>
                       </div>
                     ) : (

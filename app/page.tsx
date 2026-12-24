@@ -15,6 +15,8 @@ const CAPABILITIES = [
   "Systems integration",
   "Full-stack product",
   "Computer vision",
+  "Opportunity intelligence",
+  "Bilingual commerce",
   "Infrastructure and deploy",
 ];
 

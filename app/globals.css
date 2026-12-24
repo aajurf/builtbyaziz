@@ -15,10 +15,13 @@
   --live: #46e3b0;
   --heat: #ff7a5c;
 
-  /* proof states — green is running work, blue is built to order */
+  /* proof states — green is running work, blue is a build in progress,
+     violet is built to order */
   --build: #4c9dff;
+  --order: #a78bfa;
   --live-rgb: 70, 227, 176;
   --build-rgb: 76, 157, 255;
+  --order-rgb: 167, 139, 250;
 
   --display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
   --body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -268,7 +271,8 @@ a {
   .tf-spark { display: none; }
   .mark-dot { opacity: 1; box-shadow: 0 0 6px 0 rgba(var(--live-rgb), 0.5); }
   .tile-state.is-proven .led-sm { box-shadow: 0 0 0 3px rgba(var(--live-rgb), 0.15); }
-  .tile-state.is-ready .led-sm { box-shadow: 0 0 0 3px rgba(var(--build-rgb), 0.15); }
+  .tile-state.is-building .led-sm { box-shadow: 0 0 0 3px rgba(var(--build-rgb), 0.15); }
+  .tile-state.is-ready .led-sm { box-shadow: 0 0 0 3px rgba(var(--order-rgb), 0.15); }
 
   /* Drop the typed span entirely and promote the static copy that was there
      for screen readers. TypeHead sees the same media query and never starts
@@ -613,23 +617,30 @@ a {
 .tile-state { display: inline-flex; align-items: center; gap: 0.5rem; }
 
 .tile-state.is-proven { color: var(--live); }
-.tile-state.is-ready { color: var(--build); }
+.tile-state.is-building { color: var(--build); }
+.tile-state.is-ready { color: var(--order); }
 
 .led-sm {
   width: 6px; height: 6px; border-radius: 50%;
   background: var(--dim); flex: none;
 }
 
-/* Both LEDs glow; hue and tempo carry the difference. Proven pulses faster
-   because there is something running behind it. */
+/* Every LED glows; hue and tempo carry the difference. Green pulses fastest
+   because something is running behind it, blue is a build in progress, and
+   violet is the slowest: nothing exists yet until someone orders it. */
 .tile-state.is-proven .led-sm {
   background: var(--live);
   animation: ledLive 2s ease-in-out infinite;
 }
 
-.tile-state.is-ready .led-sm {
+.tile-state.is-building .led-sm {
   background: var(--build);
-  animation: ledBuild 2.9s ease-in-out infinite;
+  animation: ledBuild 2.6s ease-in-out infinite;
+}
+
+.tile-state.is-ready .led-sm {
+  background: var(--order);
+  animation: ledOrder 3.4s ease-in-out infinite;
 }
 
 @keyframes ledLive {
@@ -640,6 +651,11 @@ a {
 @keyframes ledBuild {
   0%, 100% { box-shadow: 0 0 0 2px rgba(var(--build-rgb), 0.14), 0 0 6px 0 rgba(var(--build-rgb), 0.5); }
   50%      { box-shadow: 0 0 0 5px rgba(var(--build-rgb), 0.10), 0 0 16px 2px rgba(var(--build-rgb), 0.9); }
+}
+
+@keyframes ledOrder {
+  0%, 100% { box-shadow: 0 0 0 2px rgba(var(--order-rgb), 0.12), 0 0 5px 0 rgba(var(--order-rgb), 0.4); }
+  50%      { box-shadow: 0 0 0 4px rgba(var(--order-rgb), 0.09), 0 0 13px 1px rgba(var(--order-rgb), 0.75); }
 }
 
 /* --rule is a border colour; on --void it sits near 1.3:1 and effectively

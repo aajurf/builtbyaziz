@@ -11,11 +11,12 @@ type Scenario = {
   steps: string[];
   outcome: string;
   /**
-   * "proven" must name the delivered build in `from`. "ready" says plainly
+   * "proven" must name the delivered build in `from`. "building" names a
+   * build that exists and is tested but has not launched. "ready" says plainly
    * that there is nothing public to point at — no scenario here implies work
    * that does not exist.
    */
-  proof: "proven" | "ready";
+  proof: "proven" | "building" | "ready";
   from?: string;
 };
 
@@ -113,6 +114,39 @@ const SCENARIOS: Scenario[] = [
     outcome: "Detection running on your own hardware. Footage never leaves the building.",
     proof: "proven",
     from: "Qamara Intel — detection and spatial anchoring, running on site",
+  },
+  {
+    id: "pipeline",
+    entry: "An empty pipeline",
+    problem:
+      "The work is good and the phone is quiet. The demand exists — in public tenders, registers and announcements — but nobody has the hours to read all of it, every day.",
+    steps: ["Public sources", "Read on schedule", "Deduplicate", "Rank", "Draft outreach", "A person sends"],
+    outcome:
+      "A ranked queue of real demand every morning, with the first message already drafted.",
+    proof: "proven",
+    from: "ARGUS — my own opportunity engine, in production",
+  },
+  {
+    id: "listings",
+    entry: "An agency short on listings",
+    problem:
+      "Every agency in town is chasing the same owners. The ones likely to sell next are visible in public records, and nobody is reading them.",
+    steps: ["Public records", "Find the owner", "Why now", "Rank", "Agent calls", "Outcome logged"],
+    outcome:
+      "A daily list of likely sellers, each with why now, who decides and the evidence behind it.",
+    proof: "proven",
+    from: "ARGUS Realty — in production with its first brokerage",
+  },
+  {
+    id: "kits",
+    entry: "A product line to launch",
+    problem:
+      "Physical products, two languages, a course that goes with each one — and a spreadsheet trying to hold the parts, the stock and the margin together.",
+    steps: ["Bill of materials", "Stock check", "Assemble", "Quality gate", "Storefront EN / AR", "Course unlocks"],
+    outcome:
+      "Nothing goes on sale until it can actually be built, at a margin you have already seen.",
+    proof: "building",
+    from: "CAPABIX — my own venture, tested end to end, not launched yet",
   },
   {
     id: "documents",
@@ -213,7 +247,9 @@ export default function Trace() {
           <p className="trace-out-from">
             {scenario.proof === "proven"
               ? `Drawn from a build that shipped — ${scenario.from}.`
-              : "Built to order. No public example to point at yet."}
+              : scenario.proof === "building"
+                ? `Drawn from a build in progress — ${scenario.from}.`
+                : "Built to order. No public example to point at yet."}
           </p>
         </div>
       </div>
