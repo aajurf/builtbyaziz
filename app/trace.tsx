@@ -4,7 +4,7 @@ import { useState } from "react";
 
 type Scenario = {
   id: string;
-  /** How the reader recognises their own situation. */
+  /** How the reader recognizes their own situation. */
   entry: string;
   /** The state they are in now, in their words. */
   problem: string;
@@ -26,7 +26,7 @@ const SCENARIOS: Scenario[] = [
     id: "leads",
     entry: "Leads piling up",
     problem:
-      "Enquiries land in an inbox and sit there. Some get answered in hours, some never get logged at all.",
+      "Inquiries land in an inbox and sit there. Some get answered in hours, some never get logged at all.",
     steps: ["Form submit", "Validate", "Score", "Write to CRM", "Auto-reply", "Team alert"],
     outcome: "Every lead answered in under thirty seconds, scored before anyone opens it.",
     proof: "proven",
@@ -36,8 +36,8 @@ const SCENARIOS: Scenario[] = [
     id: "triage",
     entry: "Leads nobody has read",
     problem:
-      "Every enquiry arrives as a paragraph of prose. Somebody has to read all of them to find the three worth calling today.",
-    steps: ["Lead lands", "Read the text", "Score", "Summarise", "Route", "Rep opens it"],
+      "Every inquiry arrives as a paragraph of prose. Somebody has to read all of them to find the three worth calling today.",
+    steps: ["Lead lands", "Read the text", "Score", "Summarize", "Route", "Rep opens it"],
     outcome:
       "The three worth calling sit at the top, with the reason written underneath them.",
     proof: "proven",
@@ -153,7 +153,7 @@ const SCENARIOS: Scenario[] = [
     id: "deadlines",
     entry: "Deadlines nobody is watching",
     problem:
-      "The programmes, rules and dates that matter to you are published across hundreds of official pages, and every one of them changes on its own schedule.",
+      "The programs, rules and dates that matter to you are published across hundreds of official pages, and every one of them changes on its own schedule.",
     steps: ["Official sources", "Read on schedule", "Spot what changed", "Track the deadline", "Flag for a person"],
     outcome:
       "You hear what opened, what changed and what closes this week, without anyone checking a page by hand.",

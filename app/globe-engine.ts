@@ -93,7 +93,7 @@ void main() {
     float day = smoothstep(-0.10, 0.24, dot(e, uSun));
     float sea = step(0.5, kind);
 
-    // Two rings travelling outward over the ground from the pin.
+    // Two rings traveling outward over the ground from the pin.
     float d = acos(clamp(dot(e, uBeacon), -1.0, 1.0));
     float wave = 0.0;
     for (int k = 0; k < 2; k++) {
@@ -200,14 +200,14 @@ void main() {
   float glow = max(1.0 - r, 0.0);
   glow *= glow;
   float a = mix(crisp, glow, vSoft) * vCol.a;
-  // Premultiplied, with a little less alpha than colour, so dots that
+  // Premultiplied, with a little less alpha than color, so dots that
   // overlap add up brighter instead of simply covering each other.
   gl_FragColor = vec4(vCol.rgb * a, a * 0.75);
 }
 `;
 
 // The body of the planet and the air around it: one triangle over the whole
-// canvas, shaded per pixel from its distance to the globe's centre.
+// canvas, shaded per pixel from its distance to the globe's center.
 const BODY_VERT = `
 attribute vec2 aXY;
 void main() {
@@ -221,7 +221,7 @@ precision highp float;
 #else
 precision mediump float;
 #endif
-uniform vec2 uMid;           // globe centre, device pixels
+uniform vec2 uMid;           // globe center, device pixels
 uniform float uRad;          // radius of its edge, device pixels
 uniform float uEdge;         // how far out the air may reach, in radii
 uniform vec3 uSunV;          // the sun, as seen from here
@@ -297,7 +297,7 @@ function locate(zone: string | null, offsetMin: number) {
   return { lat: 24, lon: clamp(offsetMin / 4, -180, 180) };
 }
 
-/** Unit vector from the centre of the Earth toward the sun, right now. */
+/** Unit vector from the center of the Earth toward the sun, right now. */
 function sunNow(): Vec3 {
   const now = new Date();
   const day = (now.getTime() - Date.UTC(now.getUTCFullYear(), 0, 1)) / 86400000;
@@ -371,7 +371,7 @@ function buildPoints(radiusPx: number) {
     for (let i = 0; i < 46; i++) push(inc, node, rad, phase, 2, i === 0 ? 7 : 2.6, i / 45);
   }
 
-  // The pin: a stem, a head, and a soft halo round the head.
+  // The pin: a stem, a head, and a soft halo around the head.
   for (let i = 0; i < 12; i++) push(i / 12, 0, 0, 0, 3, 1.7, 0);
   push(1, 0, 0, 0, 3, 6.5, 1);
   push(1, 0, 0, 0, 3, 30, 2);
@@ -624,7 +624,7 @@ export function startGlobe(o: GlobeOptions): GlobeHandle | null {
       const x = cssW / 2 + tip[0] * persp * radius;
       const y = cssH / 2 - tip[1] * persp * radius;
       tag.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
-      // The label sits centred over the pin. Near either side of the stage
+      // The label sits centered over the pin. Near either side of the stage
       // it slides back in rather than running off the edge.
       const nudge =
         cssW > tagHalf * 2 ? clamp(x, tagHalf, cssW - tagHalf) - x : cssW / 2 - x;
@@ -772,7 +772,7 @@ export function startGlobe(o: GlobeOptions): GlobeHandle | null {
     drag.freeAt = clock;
     drag.vy = clamp(drag.vy, -6, 6);
     drag.vp = clamp(drag.vp, -4, 4);
-    // Go home the short way round.
+    // Go home the short way around.
     drag.yaw = Math.atan2(Math.sin(drag.yaw), Math.cos(drag.yaw));
     canvas.classList.remove("is-dragging");
   }

@@ -1,7 +1,7 @@
 /* ============================================================
    builtbyaziz.com — design tokens
-   --heat (warm) is the only colour for human action: buttons, links.
-   Everything else that carries colour is a machine state, and each
+   --heat (warm) is the only color for human action: buttons, links.
+   Everything else that carries color is a machine state, and each
    running state owns exactly one hue so an LED is readable at a glance.
    ============================================================ */
 
@@ -291,7 +291,7 @@ a {
 @media (prefers-reduced-motion: reduce) {
   .kicker, .name, .tagline, .actions { opacity: 1; animation: none; }
 
-  /* Kill every pulse, but leave the LEDs lit — the colour is information,
+  /* Kill every pulse, but leave the LEDs lit — the color is information,
      the blinking is decoration. The caret goes entirely: with typing
      disabled in JS there is nothing left for it to point at. */
   .mark-name span,
@@ -304,7 +304,7 @@ a {
   .cap .led-sm { box-shadow: 0 0 0 3px rgba(var(--tone-rgb), 0.15); }
   .cap-wire::after,
   .cap-panel.is-on::after { display: none; }
-  /* The travelling sparks are pure motion with no information in them,
+  /* The traveling sparks are pure motion with no information in them,
      so they go entirely rather than being slowed down. */
   .tf-spark { display: none; }
   .tile-state.is-proven .led-sm { box-shadow: 0 0 0 3px rgba(var(--live-rgb), 0.15); }
@@ -551,7 +551,7 @@ a {
 .modules { padding: 6.5rem 0 0; }
 
 /* The grid paints its gaps with --rule, so an odd number of cells left a
-   solid slab of border colour where the missing one would be. The last cell
+   solid slab of border color where the missing one would be. The last cell
    of an odd count takes the whole row instead. */
 .explore-grid > .explore-item:last-child:nth-child(odd) {
   grid-column: 1 / -1;
@@ -610,7 +610,7 @@ a {
    screen the same markup simply falls back into document order
    and every readout opens under its own line.
 
-   --tone is the colour of a line's proof state.
+   --tone is the color of a line's proof state.
    ------------------------------------------------------------ */
 
 .cap.is-proven,
@@ -625,7 +625,7 @@ a {
 .cap-panel.is-ready,
 .cap-wire.is-ready { --tone: var(--order); --tone-rgb: var(--order-rgb); }
 
-/* The key to the three colours. Each is also a switch: on, it dims every
+/* The key to the three colors. Each is also a switch: on, it dims every
    line that is not in that state. */
 .board-key {
   display: flex;
@@ -821,7 +821,7 @@ a {
 .board.lit-ready .cap:not(.is-ready) { opacity: 0.26; }
 
 /* The conductor from the selected line down the edge of its column to the
-   readout, with a slug of light travelling along it. */
+   readout, with a slug of light traveling along it. */
 .cap-wire {
   grid-column: var(--col);
   grid-row: var(--from) / var(--end);
@@ -875,7 +875,7 @@ a {
   min-width: 0;
   overflow: hidden;
   /* The hairline over the readout is drawn inside it, not as a border, so
-     that the coloured edge can sit on the very top row of the readout and
+     that the colored edge can sit on the very top row of the readout and
      the conductor, which ends exactly there, meets it with no gap. */
   box-shadow: inset 0 1px 0 var(--rule);
   background: var(--panel);
@@ -884,7 +884,7 @@ a {
 
 .cap-panel.is-on { visibility: visible; }
 
-/* The readout's top edge, in the colour of its state. While the board is
+/* The readout's top edge, in the color of its state. While the board is
    stepping by itself the edge fills from the left, as the time until the
    next line. */
 .cap-timer {
@@ -1111,7 +1111,7 @@ a {
 
 .explore-item:hover { background: var(--panel); }
 
-/* Was --rule, which is a border colour and sat at roughly 1.3:1 on --void —
+/* Was --rule, which is a border color and sat at roughly 1.3:1 on --void —
    legible only if you already knew it was there. Green at full strength,
    and a size up, so it reads as a counter instead of a smudge. */
 .explore-idx {
@@ -1183,7 +1183,7 @@ a {
   margin: 0 0 1rem;
 }
 
-/* Was --rule, a border colour, which is ~1.4:1 on --void — the numeral was
+/* Was --rule, a border color, which is ~1.4:1 on --void — the numeral was
    there but unreadable. White against the green label reads as a counter. */
 .term h4 em {
   font-style: normal;
@@ -1327,7 +1327,7 @@ a {
 .globe-canvas.is-dragging { cursor: grabbing; }
 
 /* Rides on the head of the pin: the script moves this point every frame
-   and the box sits centred over it. --nudge slides the box back in when the
+   and the box sits centered over it. --nudge slides the box back in when the
    pin is close to either side of the stage. */
 .globe-tag {
   position: absolute;
@@ -1387,7 +1387,7 @@ a {
   box-shadow: 0 0 0 3px rgba(255, 122, 92, 0.18);
 }
 
-/* Half day, half night: the two colours the land is drawn in. */
+/* Half day, half night: the two colors the land is drawn in. */
 .key-sun { background: linear-gradient(90deg, var(--live) 50%, var(--build) 50%); }
 
 .key-drag {
@@ -1545,11 +1545,11 @@ a {
 
 /* ============================================================
    TRACE — "start where you are". Additive section; the hero
-   canvas is untouched and stays the page's centrepiece.
+   canvas is untouched and stays the page's centerpiece.
 
    Deliberately unlike the hero: that one loops horizontally and
    forever, this one draws downward, once, only when asked. Same
-   family, opposite behaviour, so they read as a pair rather than
+   family, opposite behavior, so they read as a pair rather than
    as the same trick twice.
    ============================================================ */
 
@@ -1615,7 +1615,7 @@ a {
    missing; and the zig-zag started and ended in mid-air rather than on
    anything. A plain element has neither problem.
 
-   The left margin puts the 2px line on the centre of the pad: the node's
+   The left margin puts the 2px line on the center of the pad: the node's
    1px border, its 1rem padding, and half the 6px pad, less half the line. */
 .trace-link {
   display: block;
@@ -1742,7 +1742,7 @@ a {
    Each step fades up and its link grows down into it, staggered by index.
    After that a slug of light runs link by link from the first step to the
    outcome and every pad swells as it passes. Both use one period and are
-   offset by the step's index, so the timing is a single travelling signal
+   offset by the step's index, so the timing is a single traveling signal
    rather than a row of things blinking. */
 @media (prefers-reduced-motion: no-preference) {
   .trace-node,
@@ -1818,7 +1818,7 @@ a {
   stroke-width: 1;
 }
 
-/* A short lit segment travelling down each trace. dasharray is expressed
+/* A short lit segment traveling down each trace. dasharray is expressed
    against pathLength=1, so one dash is 9% of the line whatever its real
    length, and the offset carries it from the top clean off the bottom.
    Durations and delays are staggered per trace so they never march in step. */

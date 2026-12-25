@@ -12,7 +12,7 @@ import {
 /**
  * S01 as a status board.
  *
- * Every capability is one line with a light in the colour of its proof
+ * Every capability is one line with a light in the color of its proof
  * state, standing in the column of its area, and one readout under the
  * board shows whichever line is selected. Twenty tall tiles took most of
  * four screens to scroll past; this is the same content in about one.
@@ -110,7 +110,7 @@ export default function Systems() {
     else if (e.key === "Home") next = 0;
     else if (e.key === "End") next = CAPS.length - 1;
     else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-      // Across to the neighbouring area, at the same height or its last line.
+      // Across to the neighboring area, at the same height or its last line.
       const step = e.key === "ArrowRight" ? 1 : -1;
       const col = (SEAT[i].col + step + AREAS.length) % AREAS.length;
       const inCol = SEAT.map((s, k) => (s.col === col ? k : -1)).filter((k) => k >= 0);

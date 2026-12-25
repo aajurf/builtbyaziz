@@ -18,7 +18,7 @@ type Rect = [number, number, number, number];
 
 /**
  * Where the section's content is, measured from the canvas, so the board
- * can be routed round it: long traces in the margins and in the open space
+ * can be routed around it: long traces in the margins and in the open space
  * to the right of the steps, short ones over the text.
  *
  * Everything measured here keeps its place when another situation is picked

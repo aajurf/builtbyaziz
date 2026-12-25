@@ -68,7 +68,7 @@ void main() {
   t = t * t * (3.0 - 2.0 * t);
   vec3 p = mix(from, to, t);
 
-  // In flight: a turn about the centre plus turbulence, both zero at each end.
+  // In flight: a turn about the center plus turbulence, both zero at each end.
   float fly = sin(3.14159265 * t) * inShape;
   float ang = fly * (aRand.y - 0.5) * 2.4;
   float ca = cos(ang);
@@ -149,7 +149,7 @@ void main() {
   vec3 col = mix(live, heat, vHot);
   col = mix(col, vec3(0.80, 1.0, 0.93), vGlow * 0.34 * (1.0 - vHot));
   float al = a * vAlpha;
-  // Colour is premultiplied but the alpha written is lower than it, so
+  // Color is premultiplied but the alpha written is lower than it, so
   // overlapping points add up brighter than one and still settle on green
   // instead of clipping to white the way pure additive blending does.
   gl_FragColor = vec4(col * al, al * 0.55);
@@ -178,7 +178,7 @@ const SWEEPS: [number, number, number, number, number][] = [
   [1, 0, 0, 0.5, 0.32], // pipeline: work flowing left to right
   [1, 0, 0, 0.85, 0.62], // network: quicker pulses through the layers
   [0, 1, 0, 0.6, 0.3], // app: rising, like a chart filling
-  [0, 0, 1, 1.15, -0.42], // lens: rings closing on the centre
+  [0, 0, 1, 1.15, -0.42], // lens: rings closing on the center
 ];
 
 /* ---------- whether WebGL is there at all ----------
@@ -324,7 +324,7 @@ export default function Swarm() {
         const bandH = rect.width < 640 ? 210 : 300;
         const half = rect.height / 2;
         center = [0, 1 - (bandTop + bandH / 2) / half];
-        // the tallest formation is 0.74 units either side of its centre,
+        // the tallest formation is 0.74 units either side of its center,
         // the widest 0.98: fit both
         scale = Math.min(
           (bandH * 0.46) / 0.74 / half,

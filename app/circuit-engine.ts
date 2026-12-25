@@ -7,11 +7,11 @@
  * a pad or at a component. Pulses of light travel along them, each with a
  * tail behind it; a pad flashes and throws a ring when a pulse lands on it.
  * The board runs from green at the top through blue to violet, so a pulse
- * changes colour on its way down.
+ * changes color on its way down.
  *
  * Every trace is a ribbon of triangles a few pixels wide, and the fragment
  * shader draws the line and its glow from the distance to the ribbon's
- * centre. That is what keeps it sharp: the line is computed per device
+ * center. That is what keeps it sharp: the line is computed per device
  * pixel, not stretched from a small drawing.
  *
  * A pulse is not an object. Each vertex carries how far along its trace it
@@ -22,10 +22,10 @@
  * Loaded on demand, when the section is about to scroll into view.
  */
 
-const PITCH = 11; // between neighbouring traces in a bundle, css px
+const PITCH = 11; // between neighboring traces in a bundle, css px
 const HALF = 6; // half the width of a trace's ribbon: room for its glow
 const PAD = 36; // half the size of a pad's quad: room for its ring to open
-const BEND = Math.SQRT2 - 1; // how far a neighbour's bend is offset to stay parallel
+const BEND = Math.SQRT2 - 1; // how far a neighbor's bend is offset to stay parallel
 const BURST_SPEED = 1150; // css px a second, for the wave a pick sends down
 const BURST_SPREAD = 2600; // css px a second, how fast that wave spreads sideways
 
@@ -89,17 +89,17 @@ const vec3 BUILD = vec3(0.298, 0.616, 1.0);
 const vec3 ORDER = vec3(0.655, 0.545, 0.980);
 
 // How far down the board a point is: 0 at the top edge, 1 from a little
-// past half way. Most traces end in the upper half, so the colours have to
+// past half way. Most traces end in the upper half, so the colors have to
 // have turned by there or only the longest runs would ever show them.
 float depthOf(float y) {
   return clamp(y / (uHeight * 0.6), 0.0, 1.0);
 }
 
-// The colour of the board at that depth: green where the traces come in at
-// the top, through blue, to violet at the bottom — the three colours the
-// page already uses. Every light takes the colour of where it is, so a
-// pulse changes colour as it travels down and its tail trails off in the
-// colour it has just left.
+// The color of the board at that depth: green where the traces come in at
+// the top, through blue, to violet at the bottom — the three colors the
+// page already uses. Every light takes the color of where it is, so a
+// pulse changes color as it travels down and its tail trails off in the
+// color it has just left.
 vec3 hue(float t) {
   vec3 c = mix(LIVE, BUILD, smoothstep(0.1, 0.6, t));
   return mix(c, ORDER, smoothstep(0.55, 1.0, t));
@@ -194,7 +194,7 @@ void main() {
   // Blue and violet read darker than green at the same strength, so the
   // lower part of the board is lifted a little to match the top.
   a *= vKind.y * fade * uShow * (1.0 + 0.5 * smoothstep(0.2, 0.9, depth)) * mix(1.0, 0.5, hush);
-  // Premultiplied, a little less alpha than colour, so where glows overlap
+  // Premultiplied, a little less alpha than color, so where glows overlap
   // they add up instead of covering one another.
   gl_FragColor = vec4(col * a, a * 0.85);
 }
@@ -208,7 +208,7 @@ export type CircuitHandle = {
 
 /**
  * Where the section's content is, in canvas pixels, so the board can be
- * routed round it. None of it moves when a different situation is picked,
+ * routed around it. None of it moves when a different situation is picked,
  * so the board never has to be routed again for that.
  */
 export type Zones = {
@@ -262,7 +262,7 @@ function route(W: number, H: number, z: Zones) {
   /**
    * A line as a ribbon. Corners are mitred, so the ribbon is one continuous
    * strip and its glow does not double up where two segments meet. `s0` is
-   * the distance already travelled when the line starts, which is how a
+   * the distance already traveled when the line starts, which is how a
    * branch carries on the pulse of the trace it left.
    */
   const ribbon = (
@@ -358,7 +358,7 @@ function route(W: number, H: number, z: Zones) {
     const every = open ? 3.4 + rand() * 4.6 : 3 + rand() * 6;
     const spacing = Math.max(speed * every, depth + tail * 6 + 120);
     const phase = rand();
-    const lag = (rand() < 0.5 ? -1 : 1) * (18 + rand() * 18); // px each neighbour runs behind
+    const lag = (rand() < 0.5 ? -1 : 1) * (18 + rand() * 18); // px each neighbor runs behind
     // some bundles sit further back, though none of those in the open space
     const gain = (!open && rand() < 0.28 ? 0.5 : 1) * (quiet ? 0.8 : 1);
 
@@ -421,7 +421,7 @@ function route(W: number, H: number, z: Zones) {
         const reach = Math.min(room, 14 + rand() * 26);
         const from = lastTurn + 14 + rand() * (end - lastTurn - 80);
         const run = 18 + rand() * 46;
-        // distance travelled along the trunk by the time the branch leaves it
+        // distance traveled along the trunk by the time the branch leaves it
         const s0 = len - (end - from);
         const twig: Pt[] = [[cx, from], [cx + side * reach, from + reach], [cx + side * reach, from + reach + run]];
         const twigLen = ribbon(twig, s0, wave, 0, gain, x0);

@@ -66,8 +66,8 @@ const COPY = {
     body: "Same plan, new slot. Anything you've already sent me still stands, so there's nothing to resend.",
   },
   BOOKING_CANCELLED: {
-    subject: "Your call with Aziz is cancelled",
-    tag: "Cancelled",
+    subject: "Your call with Aziz is canceled",
+    tag: "Canceled",
     lead: "That one's off the books.",
     body: "No problem at all. If you want to pick it up later the booking link still works, and you can reply straight to this email if it's easier.",
   },
@@ -77,13 +77,13 @@ export function bookingEmail(a: Args) {
   const copy = COPY[a.trigger];
   const slot = formatSlot(a.startTime, a.timeZone);
   const who = a.name ? escapeHtml(a.name.split(" ")[0]) : "there";
-  const cancelled = a.trigger === "BOOKING_CANCELLED";
-  const accent = cancelled ? HEAT : LIVE;
+  const canceled = a.trigger === "BOOKING_CANCELLED";
+  const accent = canceled ? HEAT : LIVE;
 
   const rows: [string, string][] = [];
   if (a.title) rows.push(["Call", escapeHtml(a.title)]);
   if (slot) rows.push(["When", escapeHtml(slot)]);
-  if (a.joinUrl && !cancelled && /^https?:\/\//.test(a.joinUrl)) {
+  if (a.joinUrl && !canceled && /^https?:\/\//.test(a.joinUrl)) {
     rows.push([
       "Join",
       `<a href="${escapeHtml(a.joinUrl)}" style="color:${LIVE};text-decoration:none">${escapeHtml(a.joinUrl)}</a>`,

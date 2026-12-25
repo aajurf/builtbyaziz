@@ -42,7 +42,7 @@ export const CAPS: Capability[] = [
     proof: "proven",
     title: "Lead capture and response",
     outcome:
-      "Every enquiry scored, logged and answered before your competitor picks up the phone.",
+      "Every inquiry scored, logged and answered before your competitor picks up the phone.",
     delivers: [
       "One intake path for every form, inbox and channel you use",
       "Scoring on service type, budget signal and completeness",
@@ -61,7 +61,7 @@ export const CAPS: Capability[] = [
     delivers: [
       "One approval fires the whole downstream sequence",
       "Records created with every field carried across",
-      "Personalised client welcome and an internal brief",
+      "Personalized client welcome and an internal brief",
       "Safe to re-run — each step closes itself out",
     ],
     provenIn:
@@ -164,9 +164,9 @@ export const CAPS: Capability[] = [
     proof: "proven",
     title: "Lead triage that reads the free text",
     outcome:
-      "Every enquiry scored, summarised and routed the moment it lands, from the prose a prospect actually typed.",
+      "Every inquiry scored, summarized and routed the moment it lands, from the prose a prospect actually typed.",
     delivers: [
-      "Scored and summarised before a rep opens the record",
+      "Scored and summarized before a rep opens the record",
       "Reads whichever fields already hold your unstructured text",
       "Routing rules you change without a deployment",
       "Your provider account and your key — the inference bill stays yours",
